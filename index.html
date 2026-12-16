@@ -26,7 +26,10 @@ const SHOP = {
     { 이름: "일반 헬멧",   설명: "",                  값: [5000, 5000] },
     { 이름: "바이저 헬멧", 설명: "고글 일체형",       값: [15000, 15000] },
     { 이름: "고글",        설명: "",                  값: [5000, 5000] }
-  ]
+  ],
+  // 첫 화면에 크게 나오는 세트. 금액은 위 요금을 더해서 자동으로 계산됩니다 (숨기려면 [] 로 비우세요)
+  세트: ["스키 세트", "의류", "일반 헬멧", "고글"],
+  세트이름: "스키·보드 장비 + 의류 + 헬멧 + 고글"
 };
 </script>
 <style>
@@ -53,7 +56,11 @@ nav a{text-decoration:none;color:var(--mute);font-size:16px}nav a:hover{color:va
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040b1acc,#040b1a66 45%,transparent 70%)}
 .hero .wrap{position:relative;z-index:1;padding:70px 0 150px}
 h1{font-size:clamp(40px,7.4vw,84px);line-height:1.12;letter-spacing:-.035em;margin:0 0 22px;font-weight:900}
-.hero p{font-size:19px;color:#d2def2;max-width:29em;margin:0 0 32px}
+.hero p{font-size:19px;color:#d2def2;max-width:29em;margin:0 0 26px}
+.deal{margin:0 0 34px}.deal[hidden]{display:none}
+.deal b{display:block;font-size:19px}
+.deal strong{display:block;font-size:clamp(46px,6vw,68px);line-height:1.15;letter-spacing:-.03em;font-weight:900;color:var(--sample);font-variant-numeric:tabular-nums}
+.deal span{color:#d2def2;font-size:17px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 section{padding:84px 0}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
@@ -166,6 +173,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
  <div class="wrap">
   <h1>장비는 가볍게,<br>슬로프는 빠르게</h1>
   <p>스키·보드 장비부터 옷, 헬멧까지 한 번에 빌리세요. 요금은 오기 전에 미리 계산해 볼 수 있습니다.</p>
+  <div class="deal" id="deal" hidden><b></b><strong></strong><span></span></div>
   <div class="acts"><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" href="#price">요금 계산하기</a></div>
  </div>
 </div>
@@ -204,6 +212,9 @@ let timer;const toast=m=>{const t=$(".toast");t.textContent=m;t.hidden=false;cle
 const link={tel:/0000-0000/.test(SHOP.전화)?"":"tel:"+SHOP.전화.replace(/\D/g,""),naver:SHOP.네이버예약};
 $$("[data-go]").forEach(a=>{const k=a.dataset.go;a.href=link[k]||"#";if(!link[k])a.onclick=e=>{e.preventDefault();toast(k=="tel"?"전화번호를 넣으면 연결됩니다":"네이버 예약 주소를 넣으면 연결됩니다")}});
 if(SHOP.요금.every(p=>p.값[1]==null)){$(".seg").hidden=true;$("#lead").textContent="3~4시간 대여 요금입니다. 필요한 만큼 더하면 합계가 나옵니다."}
+const set=SHOP.세트.map(n=>SHOP.요금.find(p=>p.이름==n)),setSum=i=>set.reduce((s,p)=>s+p.값[i],0);
+if(set.length&&set.every(p=>p&&p.값[0]!=null)){const d=$("#deal");d.hidden=false;d.children[0].textContent=SHOP.세트이름;d.children[1].textContent=won(setSum(0));
+ d.children[2].textContent="1명, 3~4시간 기준"+(set.every(p=>p.값[1]!=null)?" · 5~7시간은 "+won(setSum(1)):"")+" · 리프트권 별도"}
 let t=0;const q=SHOP.요금.map(()=>0);
 $("#rows").innerHTML=SHOP.요금.map((p,i)=>`<div class="row"><div><b>${p.이름}</b><small>${p.설명}</small></div><span class="won"></span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="${p.이름} 빼기">−</button><output>0</output><button data-i="${i}" data-d="1" aria-label="${p.이름} 더하기">+</button></div></div>`).join("");
 function draw(){
