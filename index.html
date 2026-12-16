@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스키 장비 렌탈샵</title>
+<meta name="robots" content="noindex"><!-- 초안 동안 검색에 안 나오게 함. 완성되면 이 줄을 지우세요 -->
+<meta name="description" content="스키·보드 장비와 의류 대여. 요금을 미리 계산하고 전화나 네이버로 예약하세요.">
+<script>
+/* ===== 여기만 고치면 홈페이지 전체에 반영됩니다 ===== */
+const SHOP = {
+  초안표시: true,                     // 내용을 다 채우면 false 로 바꾸세요 (노란 밑줄과 안내줄이 사라집니다)
+  이름: "비발디파크렌탈샵 대한민국",
+  전화: "010-2436-5182",              // 전화하기 버튼을 누르면 걸리는 번호
+  전화2: "010-4626-5182",             // 없으면 "" 로 비워 두세요
+  네이버예약: "",                     // 예: "https://booking.naver.com/..."
+  주소: "강원특별자치도 홍천군 서면 한치골길 49",   // 지도 버튼도 이 주소로 열립니다
+  지번주소: "홍천군 서면 대곡리 50번지",
+  영업시간: "오전 7:30 ~ 밤 10:00",
+  상호정보: "대표 ○○○ · 사업자등록번호 000-00-00000",
+  // 요금(원): [3~4시간, 5~7시간]  — 아직 안 정한 금액은 null (화면에 "문의"로 나오고, 5~7시간이 전부 null 이면 그 버튼이 숨습니다)
+  요금: [
+    { 이름: "스키 세트",   설명: "플레이트·부츠·폴",  값: [15000, 20000] },
+    { 이름: "보드 세트",   설명: "데크·부츠",         값: [15000, 20000] },
+    { 이름: "의류",        설명: "상의·하의",         값: [15000, 20000] },
+    { 이름: "일반 헬멧",   설명: "",                  값: [5000, 5000] },
+    { 이름: "바이저 헬멧", 설명: "고글 일체형",       값: [15000, 15000] },
+    { 이름: "고글",        설명: "",                  값: [5000, 5000] }
+  ]
+};
+</script>
+<style>
+:root{--bg:#081120;--panel:#0f1d33;--line:#26395a;--text:#eef4ff;--mute:#a3b4d0;--blue:#38a3ff;--ink:#04101f;--sample:#ffd34d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin:auto}
+.draft{display:none;background:var(--sample);color:#2b2100;font-size:14px;text-align:center;padding:7px 16px}
+.is-draft .draft{display:block}
+.is-draft [data-sample]{text-decoration:underline dotted var(--sample) 2px;text-underline-offset:5px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--mute);font-size:16px}nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);font-family:inherit;font-size:17px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.main{background:var(--blue);border-color:var(--blue);color:var(--ink)}.main:hover{background:#6bbcff}
+:focus-visible{outline:3px solid var(--sample);outline-offset:3px}
+.hero{position:relative;overflow:hidden;min-height:min(680px,86vh);display:flex;align-items:center}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 45%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040b1acc,#040b1a66 45%,transparent 70%)}
+.hero .wrap{position:relative;z-index:1;padding:70px 0 150px}
+h1{font-size:clamp(40px,7.4vw,84px);line-height:1.12;letter-spacing:-.035em;margin:0 0 22px;font-weight:900}
+.hero p{font-size:19px;color:#d2def2;max-width:29em;margin:0 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:84px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 34px;max-width:36em}
+.price{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:12px}
+.seg[hidden]{display:none}
+.seg button{min-height:44px;padding:0 22px;border:0;border-radius:5px;background:none;color:var(--mute);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{display:block;font-size:18px}.row small{color:var(--mute);font-size:15px}
+.won,.sum strong{font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center}
+.qty button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);font-size:22px;cursor:pointer}
+.qty button:hover{border-color:var(--blue)}
+.qty output{width:40px;text-align:center;font-weight:700}
+.sum{background:var(--panel);border-radius:12px;padding:28px;position:sticky;top:86px}
+.sum strong{display:block;font-size:40px;line-height:1.2;letter-spacing:-.02em;margin:4px 0 12px}
+.sum p{color:var(--mute);font-size:15px;margin:0 0 20px;min-height:3.2em}
+.sum .btn{width:100%;margin-top:10px}
+.slope{background:var(--panel);clip-path:polygon(0 0,100% 60px,100% 100%,0 calc(100% - 60px));padding:140px 0}
+ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:s}
+ol li{counter-increment:s;color:var(--mute)}
+ol li:before{content:counter(s);display:block;font-size:44px;font-weight:900;color:var(--blue);line-height:1.2}
+ol b{display:block;color:var(--text);font-size:20px;margin-bottom:4px}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+dl{margin:0 0 26px}dt{color:var(--mute);font-size:15px}dd{margin:0 0 16px;font-size:19px;font-weight:700}
+dd small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.tel{display:block;width:max-content;padding:6px 0;text-underline-offset:5px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer;font-size:18px}details p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);font-size:15px}
+.bar{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--text);color:var(--ink);padding:13px 20px;border-radius:8px;font-weight:700;width:max-content;max-width:calc(100% - 40px);z-index:9}
+.toast[hidden]{display:none}
+@media(max-width:760px){
+ nav{display:none}header .btn{display:none}section{padding:64px 0}.slope{padding:120px 0}
+ .price,.where,ol{grid-template-columns:1fr}.row{gap:12px}.sum{position:static}
+ .hero .acts{display:none}.hero{min-height:0}.hero .wrap{padding:52px 0 330px}.hero>img{inset:auto 0 0;height:400px;object-position:88% 50%}.hero:after{background:linear-gradient(var(--bg) calc(100% - 400px),transparent calc(100% - 270px))}
+ .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 네이버 예약 버튼 (디자인: GPT) */
+.cute {
+  --pine: #087a45;
+  --pine-dark: #075f38;
+  --snow: #f7fffb;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 0 17px;
+  border: 1px solid rgba(224, 255, 241, .75);
+  border-radius: 19px;
+  background: linear-gradient(180deg, #118a50 0%, var(--pine) 100%);
+  color: #fff;
+  font-size: 17px; line-height: 1.15;
+  letter-spacing: -.025em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 5px 0 var(--pine-dark), 0 9px 20px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255,255,255,.32);
+  isolation: isolate;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.cute::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 15px;
+  pointer-events: none;
+}
+.cute:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 7px 0 var(--pine-dark), 0 12px 23px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.38);
+}
+.cute:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--pine-dark), 0 4px 10px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.cute:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.cute img { width: 59px; height: 60px; flex: none; align-self: flex-end; margin: -14px -2px 0 -6px; transform-origin: 50% 100%; transition: transform .2s ease; }
+.cute:hover img { transform: rotate(-7deg) scale(1.06); }
+.cute .label { display: inline-block; }
+.cute--mobile { gap: 8px; padding-inline: 10px; font-size: 16px; }
+.cute--mobile img { width: 49px; height: 50px; margin: -8px -2px 0 -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .cute, .cute img { transition: none; }
+  .cute:hover, .cute:active, .cute:hover img { transform: none; }
+}
+.sum .cute{margin-bottom:8px}
+.acts{align-items:center;gap:16px}
+</style>
+</head>
+<body>
+<div class="draft">초안입니다. 노란 점선이 있는 내용은 예시이니 실제 정보로 바꿔 주세요.</div>
+<header><div class="wrap">
+ <a class="logo" href="#top" data-k="이름"></a>
+ <nav><a href="#price">요금 계산</a><a href="#how">이용 방법</a><a href="#where">오시는 길</a></nav>
+ <a class="btn" style="min-height:42px;padding:0 18px" data-go="tel">전화하기</a>
+</div></header>
+<main id="top">
+<div class="hero">
+ <img src="hero.jpg" alt="" width="1536" height="1024">
+ <div class="wrap">
+  <h1>장비는 가볍게,<br>슬로프는 빠르게</h1>
+  <p>스키·보드 장비부터 옷, 헬멧까지 한 번에 빌리세요. 요금은 오기 전에 미리 계산해 볼 수 있습니다.</p>
+  <div class="acts"><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" href="#price">요금 계산하기</a></div>
+ </div>
+</div>
+<section id="price"><div class="wrap">
+ <h2>얼마인지 바로 계산해 보세요</h2>
+ <p class="lead" id="lead">빌릴 시간을 고르고 필요한 만큼 더하면 합계가 나옵니다.</p>
+ <div class="price">
+  <div><div class="seg" role="group" aria-label="대여 시간"><button data-t="0" aria-pressed="true">3~4시간</button><button data-t="1" aria-pressed="false">5~7시간</button></div><div id="rows"></div></div>
+  <aside class="sum"><span>예상 금액</span><strong id="total" aria-live="polite">0원</strong><p id="picked"></p><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" data-go="tel">전화로 물어보기</a></aside>
+ </div>
+</div></section>
+<section id="how" class="slope"><div class="wrap">
+ <h2>빌리는 순서</h2>
+ <ol><li><b>예약</b>전화나 네이버로 날짜, 인원, 키와 발 크기를 알려 주세요.</li><li><b>착용</b>매장에서 부츠를 신어 보고 몸에 맞게 조절합니다.</li><li><b>반납</b>다 타신 뒤 매장으로 가져오시면 끝입니다.</li></ol>
+</div></section>
+<section id="where"><div class="wrap where">
+ <div><h2>오시는 길</h2><dl><dt>주소</dt><dd><span data-k="주소"></span><small data-k="지번주소"></small></dd><dt>영업시간</dt><dd data-k="영업시간"></dd><dt>전화</dt><dd id="tels"></dd></dl><a class="btn" id="map" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>
+ <div><h2>자주 묻는 질문</h2>
+  <details open><summary>제 사이즈를 모르는데 괜찮나요?</summary><p>키, 몸무게, 평소 신발 크기만 알려 주세요. 매장에서 직접 신어 보고 정합니다.</p></details>
+  <details><summary>장비가 파손되면 어떻게 하나요?</summary><p data-sample>바로 매장으로 연락해 주세요. (파손·분실 기준을 여기에 적어 주세요)</p></details>
+  <details><summary>예약을 취소할 수 있나요?</summary><p data-sample>(취소 가능 시간과 환불 기준을 여기에 적어 주세요)</p></details>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><b data-k="이름"></b><br><span data-k="상호정보" data-sample></span></div></footer>
+<div class="bar"><a class="btn" data-go="tel">전화하기</a><a class="btn cute cute--mobile" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버 예약</span></a></div>
+<div class="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],won=n=>n.toLocaleString("ko-KR")+"원";
+document.title=SHOP.이름+" | 스키·보드 장비 렌탈";
+document.body.classList.toggle("is-draft",SHOP.초안표시);
+$$("[data-k]").forEach(e=>e.textContent=SHOP[e.dataset.k]);
+$("#tels").innerHTML=[SHOP.전화,SHOP.전화2].filter(Boolean).map(n=>`<a class="tel" href="tel:${n.replace(/\D/g,"")}">${n}</a>`).join("");
+$("#map").href="https://map.naver.com/p/search/"+encodeURIComponent(SHOP.주소);
+let timer;const toast=m=>{const t=$(".toast");t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3000)};
+const link={tel:/0000-0000/.test(SHOP.전화)?"":"tel:"+SHOP.전화.replace(/\D/g,""),naver:SHOP.네이버예약};
+$$("[data-go]").forEach(a=>{const k=a.dataset.go;a.href=link[k]||"#";if(!link[k])a.onclick=e=>{e.preventDefault();toast(k=="tel"?"전화번호를 넣으면 연결됩니다":"네이버 예약 주소를 넣으면 연결됩니다")}});
+if(SHOP.요금.every(p=>p.값[1]==null)){$(".seg").hidden=true;$("#lead").textContent="3~4시간 대여 요금입니다. 필요한 만큼 더하면 합계가 나옵니다."}
+let t=0;const q=SHOP.요금.map(()=>0);
+$("#rows").innerHTML=SHOP.요금.map((p,i)=>`<div class="row"><div><b>${p.이름}</b><small>${p.설명}</small></div><span class="won"></span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="${p.이름} 빼기">−</button><output>0</output><button data-i="${i}" data-d="1" aria-label="${p.이름} 더하기">+</button></div></div>`).join("");
+function draw(){
+ $$(".won").forEach((e,i)=>{const v=SHOP.요금[i].값[t];e.textContent=v==null?"문의":won(v);e.nextElementSibling.style.visibility=v==null?"hidden":"";if(v==null)q[i]=0});
+ $$(".qty output").forEach((e,i)=>e.textContent=q[i]);
+ $("#total").textContent=won(q.reduce((s,n,i)=>s+n*SHOP.요금[i].값[t],0));
+ $("#picked").textContent=q.map((n,i)=>n?SHOP.요금[i].이름+" "+n+"개":"").filter(Boolean).join(", ")||"빌릴 장비를 골라 주세요.";
+}
+$("#rows").onclick=e=>{const b=e.target.closest("button");if(b){q[b.dataset.i]=Math.max(0,Math.min(50,q[b.dataset.i]+ +b.dataset.d));draw()}};
+$$(".seg button").forEach(b=>b.onclick=()=>{t=+b.dataset.t;$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()});
+draw();
+</script>
+</body></html>
