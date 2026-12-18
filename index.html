@@ -18,7 +18,7 @@ const SHOP = {
   지번주소: "홍천군 서면 대곡리 50번지",
   영업시간: "오전 7:30 ~ 밤 10:00",
   상호정보: "대표 ○○○ · 사업자등록번호 000-00-00000",
-  // 요금(원): [3~4시간, 5~7시간]  — 아직 안 정한 금액은 null (화면에 "문의"로 나오고, 5~7시간이 전부 null 이면 그 버튼이 숨습니다)
+  // 요금(원): [3~4시간, 5~8시간]  — 아직 안 정한 금액은 null (화면에 "문의"로 나오고, 5~8시간이 전부 null 이면 그 버튼이 숨습니다)
   요금: [
     { 이름: "스키 세트",   설명: "플레이트·부츠·폴",  값: [15000, 20000] },
     { 이름: "보드 세트",   설명: "데크·부츠",         값: [15000, 20000] },
@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
  <h2>얼마인지 바로 계산해 보세요</h2>
  <p class="lead" id="lead">빌릴 시간을 고르고 필요한 만큼 더하면 합계가 나옵니다.</p>
  <div class="price">
-  <div><div class="seg" role="group" aria-label="대여 시간"><button data-t="0" aria-pressed="true">3~4시간</button><button data-t="1" aria-pressed="false">5~7시간</button></div><div id="rows"></div></div>
+  <div><div class="seg" role="group" aria-label="대여 시간"><button data-t="0" aria-pressed="true">3~4시간</button><button data-t="1" aria-pressed="false">5~8시간</button></div><div id="rows"></div></div>
   <aside class="sum"><span>예상 금액</span><strong id="total" aria-live="polite">0원</strong><p id="picked"></p><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" data-go="tel">전화로 물어보기</a></aside>
  </div>
 </div></section>
@@ -214,7 +214,7 @@ $$("[data-go]").forEach(a=>{const k=a.dataset.go;a.href=link[k]||"#";if(!link[k]
 if(SHOP.요금.every(p=>p.값[1]==null)){$(".seg").hidden=true;$("#lead").textContent="3~4시간 대여 요금입니다. 필요한 만큼 더하면 합계가 나옵니다."}
 const set=SHOP.세트.map(n=>SHOP.요금.find(p=>p.이름==n)),setSum=i=>set.reduce((s,p)=>s+p.값[i],0);
 if(set.length&&set.every(p=>p&&p.값[0]!=null)){const d=$("#deal");d.hidden=false;d.children[0].textContent=SHOP.세트이름;d.children[1].textContent=won(setSum(0));
- d.children[2].textContent="1명, 3~4시간 기준"+(set.every(p=>p.값[1]!=null)?" · 5~7시간은 "+won(setSum(1)):"")+" · 리프트권 별도"}
+ d.children[2].textContent="1명, 3~4시간 기준"+(set.every(p=>p.값[1]!=null)?" · 5~8시간은 "+won(setSum(1)):"")+" · 리프트권 별도"}
 let t=0;const q=SHOP.요금.map(()=>0);
 $("#rows").innerHTML=SHOP.요금.map((p,i)=>`<div class="row"><div><b>${p.이름}</b><small>${p.설명}</small></div><span class="won"></span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="${p.이름} 빼기">−</button><output>0</output><button data-i="${i}" data-d="1" aria-label="${p.이름} 더하기">+</button></div></div>`).join("");
 function draw(){
