@@ -15,9 +15,9 @@ const SHOP = {
   네이버예약: "https://smartstore.naver.com/koreaski/products/12883150364",                     // 예: "https://booking.naver.com/..."
   주소: "강원특별자치도 홍천군 서면 한치골길 49",   // 지도 버튼도 이 주소로 열립니다
   지번주소: "홍천군 서면 대곡리 50번지",
-  영업시간: "오전 7:30 ~ 밤 10:00",
+  영업시간: "오전 7:30 ~ 새벽 3:00",
   상호정보: "대표 김기주 · 사업자등록번호 409-06-84626",
-  // 요금(원): [3~4시간, 5~8시간]  — 아직 안 정한 금액은 null (화면에 "문의"로 나오고, 5~8시간이 전부 null 이면 그 버튼이 숨습니다)
+  // 요금(원): [3~4시간, 5~7시간]  — 아직 안 정한 금액은 null (화면에 "문의"로 나오고, 5~7시간이 전부 null 이면 그 버튼이 숨습니다)
   요금: [
     { 이름: "스키 세트",   설명: "플레이트·부츠·폴",  값: [15000, 20000] },
     { 이름: "보드 세트",   설명: "데크·부츠",         값: [15000, 20000] },
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
  <img src="hero.jpg" alt="" width="1536" height="1024">
  <div class="wrap">
   <h1>장비는 가볍게,<br>슬로프는 빠르게</h1>
-  <p>스키·보드 장비부터 옷, 헬멧까지 한 번에 빌리세요. 비발디파크와 매장 사이를 왕복 무료로 픽업해 드립니다.</p>
+  <p>스키·보드 장비부터 옷, 헬멧까지 한 번에 빌리세요. 비발디파크와 매장 사이를 왕복 무료로 픽업해 드립니다(2인 이상).</p>
   <div class="deal" id="deal" hidden><b></b><strong></strong><span></span></div>
   <div class="acts"><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" href="#price">요금 계산하기</a></div>
  </div>
@@ -180,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
  <h2>얼마인지 바로 계산해 보세요</h2>
  <p class="lead" id="lead">빌릴 시간을 고르고 필요한 만큼 더하면 합계가 나옵니다.</p>
  <div class="price">
-  <div><div class="seg" role="group" aria-label="대여 시간"><button data-t="0" aria-pressed="true">3~4시간</button><button data-t="1" aria-pressed="false">5~8시간</button></div><div id="rows"></div></div>
+  <div><div class="seg" role="group" aria-label="대여 시간"><button data-t="0" aria-pressed="true">3~4시간</button><button data-t="1" aria-pressed="false">5~7시간</button></div><div id="rows"></div></div>
   <aside class="sum"><span>예상 금액</span><strong id="total" aria-live="polite">0원</strong><p id="picked"></p><a class="btn cute" data-go="naver"><img src="penguin.png" alt="" width="59" height="60"><span class="label">네이버로 예약하기</span></a><a class="btn" data-go="tel">전화로 물어보기</a></aside>
  </div>
 </div></section>
@@ -189,11 +189,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);fo
  <ol><li><b>예약</b>전화나 네이버로 날짜, 인원, 키와 발 크기를 알려 주세요.</li><li><b>착용</b>매장에서 부츠를 신어 보고 몸에 맞게 조절합니다.</li><li><b>반납</b>다 타신 뒤 매장으로 가져오시면 끝입니다.</li></ol>
 </div></section>
 <section id="where"><div class="wrap where">
- <div><h2>오시는 길</h2><p class="near"><b>비발디파크에서 차로 3분, 왕복 무료 픽업</b>정문 쪽에 있는, 비발디파크에서 2번째로 가까운 렌탈샵입니다.</p><dl><dt>왕복 무료 픽업 이용 방법</dt><dd class="pick">예약하실 때 전화나 예약 메모로 픽업을 요청해 주세요.<br>셔틀버스로 오시면 도착 10분 전에 전화나 문자를 주세요.</dd><dt>주소</dt><dd><span data-k="주소"></span><small data-k="지번주소"></small></dd><dt>영업시간</dt><dd data-k="영업시간"></dd><dt>전화</dt><dd id="tels"></dd></dl><a class="btn" id="map" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>
+ <div><h2>오시는 길</h2><p class="near"><b>비발디파크에서 차로 5분, 왕복 무료 픽업</b>정문 쪽에 있는, 비발디파크에서 2번째로 가까운 렌탈샵입니다.</p><dl><dt>왕복 무료 픽업 이용 방법</dt><dd class="pick">예약하실 때 전화나 예약 메모로 픽업을 요청해 주세요. 2인 이상부터 가능합니다.<br>셔틀버스로 오시면 도착 10분 전에 전화나 문자를 주세요.</dd><dt>주소</dt><dd><span data-k="주소"></span><small data-k="지번주소"></small></dd><dt>영업시간</dt><dd data-k="영업시간"></dd><dt>전화</dt><dd id="tels"></dd></dl><a class="btn" id="map" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>
  <div><h2>자주 묻는 질문</h2>
   <details open><summary>제 사이즈를 모르는데 괜찮나요?</summary><p>키, 몸무게, 평소 신발 크기만 알려 주세요. 매장에서 직접 신어 보고 정합니다.</p></details>
   <details><summary>장비가 파손되거나 없어지면 어떻게 하나요?</summary><p>바로 매장으로 연락해 주세요. 아래 금액을 받습니다. 표에 없는 파손은 상태를 확인한 뒤 안내해 드립니다.</p><table class="fee"><tr><th scope="row">스키 플레이트 분실</th><td>450,000원</td></tr><tr><th scope="row">보드 데크 분실</th><td>400,000원</td></tr><tr><th scope="row">스키·보드 부츠 분실</th><td>300,000원</td></tr><tr><th scope="row">스키 폴대 분실</th><td>30,000원</td></tr><tr><th scope="row">의류 상의 분실</th><td>300,000원</td></tr><tr><th scope="row">의류 하의 분실</th><td>250,000원</td></tr><tr><th scope="row">일반 헬멧 분실·파손</th><td>50,000원</td></tr><tr><th scope="row">바이저 헬멧 분실·파손</th><td>120,000원</td></tr><tr><th scope="row">고글 분실·긁힘</th><td>80,000원</td></tr></table></details>
-  <details><summary>예약을 취소할 수 있나요?</summary><p>취소하시는 날에 따라 아래와 같이 환불해 드립니다.</p><table class="fee"><tr><th scope="row">이용일 10일 전까지</th><td>100% 환불</td></tr><tr><th scope="row">9일 전 ~ 7일 전</th><td>70% 환불</td></tr><tr><th scope="row">6일 전 ~ 3일 전</th><td>50% 환불</td></tr><tr><th scope="row">2일 전 ~ 1일 전</th><td>30% 환불</td></tr><tr><th scope="row">이용일 당일</th><td>환불·날짜 변경 불가</td></tr></table></details>
+  <details><summary>예약을 취소할 수 있나요?</summary><p>취소하시는 날에 따라 아래와 같이 환불해 드립니다.</p><table class="fee"><tr><th scope="row">이용일 2일 전까지</th><td>100% 환불</td></tr><tr><th scope="row">1일 전</th><td>80% 환불</td></tr><tr><th scope="row">이용일 당일</th><td>환불 불가</td></tr></table></details>
  </div>
 </div></section>
 </main>
@@ -213,7 +213,7 @@ $$("[data-go]").forEach(a=>{const k=a.dataset.go;a.href=link[k]||"#";if(!link[k]
 if(SHOP.요금.every(p=>p.값[1]==null)){$(".seg").hidden=true;$("#lead").textContent="3~4시간 대여 요금입니다. 필요한 만큼 더하면 합계가 나옵니다."}
 const set=SHOP.세트.map(n=>SHOP.요금.find(p=>p.이름==n)),setSum=i=>set.reduce((s,p)=>s+p.값[i],0);
 if(set.length&&set.every(p=>p&&p.값[0]!=null)){const d=$("#deal");d.hidden=false;d.children[0].textContent=SHOP.세트이름;d.children[1].textContent=won(setSum(0));
- d.children[2].textContent="1명, 3~4시간 기준"+(set.every(p=>p.값[1]!=null)?" · 5~8시간은 "+won(setSum(1)):"")+" · 리프트권 별도"}
+ d.children[2].textContent="1명, 3~4시간 기준"+(set.every(p=>p.값[1]!=null)?" · 5~7시간은 "+won(setSum(1)):"")+" · 리프트권 별도"}
 let t=0;const q=SHOP.요금.map(()=>0);
 $("#rows").innerHTML=SHOP.요금.map((p,i)=>`<div class="row"><div><b>${p.이름}</b><small>${p.설명}</small></div><span class="won"></span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="${p.이름} 빼기">−</button><output>0</output><button data-i="${i}" data-d="1" aria-label="${p.이름} 더하기">+</button></div></div>`).join("");
 function draw(){
